@@ -115,8 +115,8 @@ def create_app() -> FastAPI:
     agent_card_payload = build_agent_card_dict()
     a2a_app = to_a2a(a2a_agent, agent_card=agent_card)
 
-    base_lifespan = app.router.lifespan_context
-    a2a_lifespan = a2a_app.router.lifespan_context
+    base_lifespan = getattr(getattr(app, "router", None), "lifespan_context", None)
+    a2a_lifespan = getattr(getattr(a2a_app, "router", None), "lifespan_context", None)
 
     @asynccontextmanager
     async def combined_lifespan(main_app: FastAPI):
