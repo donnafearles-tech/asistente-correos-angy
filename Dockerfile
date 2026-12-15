@@ -16,5 +16,5 @@ COPY . ./asistente_correos
 ENV PORT=8080
 ENV GOOGLE_CLOUD_LOCATION=global
 
-# Iniciar el servidor web del agente ADK especificando la carpeta asistente_correos
-CMD python -m google.adk.cli web --host 0.0.0.0 --port $PORT asistente_correos
+# Iniciar servidor unificado (ADK Web + protocolo A2A en /a2a y /.well-known/agent-card.json)
+CMD ["sh", "-c", "uvicorn asistente_correos.server:app --host 0.0.0.0 --port ${PORT:-8080}"]
